@@ -1,0 +1,19 @@
+# Include base requirements
+-c requirements.txt
+
+# Code quality
+black>=24.0.0
+flake8>=7.0.0
+isort>=5.13.0
+pre-commit>=3.6.0
+
+# Testing
+pytest>=7.4.0
+pytest-django>=4.7.0
+pytest-cov>=4.1.0
+factory-boy>=3.3.0
+
+# Type checking
+mypy>=1.8.0
+django-stubs>=4.2.7
+djangorestframework-stubs>=3.14.5

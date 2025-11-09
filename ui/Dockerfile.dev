@@ -1,0 +1,26 @@
+# Development Dockerfile with hot-reload
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Create non-root user
+RUN addgroup --system --gid 1001 nodejs && \
+    adduser --system --uid 1001 nextjs && \
+    chown -R nextjs:nodejs /app
+
+USER nextjs
+
+# Install dependencies
+COPY --chown=nextjs:nodejs package.json package-lock.json* ./
+RUN npm install
+
+# Copy application code
+COPY --chown=nextjs:nodejs . .
+
+EXPOSE 3000
+
+ENV PORT=3000
+ENV NODE_ENV=development
+
+# Use development server with hot-reload
+CMD ["npm", "run", "dev"]

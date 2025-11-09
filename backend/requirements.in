@@ -1,0 +1,17 @@
+# Core Django
+Django>=5.0,<5.1
+djangorestframework>=3.14.0
+django-environ>=0.11.0
+django-filter>=23.0
+
+# Database
+psycopg2-binary>=2.9.9
+
+# Validation
+pydantic>=2.5.0
+
+# CORS (if needed for frontend)
+django-cors-headers>=4.3.0
+
+# Development tools
+django-extensions>=3.2.3

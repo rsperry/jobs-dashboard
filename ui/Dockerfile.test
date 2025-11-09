@@ -1,0 +1,21 @@
+# Dockerfile for running Playwright E2E tests
+FROM mcr.microsoft.com/playwright:v1.56.1-noble
+
+WORKDIR /app
+
+# Copy package files
+COPY package.json package-lock.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Install Playwright browsers to match the installed version
+RUN npx playwright install --with-deps chromium
+
+# Copy test files and configuration
+COPY playwright.config.ts ./
+COPY tests ./tests
+COPY tsconfig.json* ./
+
+# Run tests
+CMD ["npx", "playwright", "test"]
